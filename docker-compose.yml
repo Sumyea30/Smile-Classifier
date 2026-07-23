@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: smile_db
+    ports:
+      - "5432:5432"
+    networks:
+      - YSDTP_B5_AI_30239
+
+  web:
+    build: .
+    container_name: smile_classifier_app
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/smile_db
+    depends_on:
+      - db
+    networks:
+      - YSDTP_B5_AI_30239
+
+networks:
+  YSDTP_B5_AI_30239:
+    driver: bridge

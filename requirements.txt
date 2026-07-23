@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+scikit-learn
+opencv-python-headless
+numpy
+sqlalchemy
+psycopg2-binary
+joblib

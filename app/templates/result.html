@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Classification Result</h2>
+<hr>
+<div class="card text-center p-3" style="max-width: 400px; margin: auto;">
+    <img src="{{ image_path }}" class="card-img-top img-thumbnail mb-3">
+    <h4>Result: <span class="badge-pink">{{ resultant_class }}</span></h4>
+    <a href="/classify" class="btn btn-pink mt-3">Classify Another Image</a>
+</div>
+{% endblock %}

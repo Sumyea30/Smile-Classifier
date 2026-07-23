@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="pink-card text-center">
+            <h2 class="mb-3">Classify or Not</h2>
+            <p class="text-muted mb-4">Upload an image to check if the face is smiling or not.</p>
+
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="/classify" method="post" enctype="multipart/form-data" class="text-start">
+                <div class="mb-4">
+                    <label for="file" class="form-label fw-bold text-muted">Select Photo:</label>
+                    <input class="form-control form-control-lg" type="file" id="file" name="file" accept="image/*" required>
+                </div>
+                
+                <button type="submit" class="btn btn-pink w-100 py-3 fs-5">
+                    SMILE?? ✨
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
