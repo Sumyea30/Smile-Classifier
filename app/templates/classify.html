@@ -16,7 +16,12 @@
             <form action="/classify" method="post" enctype="multipart/form-data" class="text-start">
                 <div class="mb-4">
                     <label for="file" class="form-label fw-bold text-muted">Select Photo:</label>
-                    <input class="form-control form-control-lg" type="file" id="file" name="file" accept="image/*" required>
+                    <input class="form-control form-control-lg" 
+                           type="file" 
+                           id="file" 
+                           name="file" 
+                           accept="image/png, image/jpeg, image/jpg, image/webp" 
+                           required>
                 </div>
                 
                 <button type="submit" class="btn btn-pink w-100 py-3 fs-5">

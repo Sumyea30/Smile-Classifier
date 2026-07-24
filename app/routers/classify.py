@@ -9,9 +9,10 @@ from app.config import UPLOAD_DIR
 from app.ml.inference import predict_smile
 from app.models import History
 
-# Define router before using decorator `@router`
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
+
+MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB
 
 
 @router.get("/classify")
@@ -26,23 +27,31 @@ async def classify_image(
     db: Session = Depends(get_db)
 ):
     try:
-        # 1. Read bytes ONCE from stream
+        # 1. Read bytes ONCE
         contents = await file.read()
-        
-        # 2. Run model prediction
+
+        # 2. Check File Size Limit (5 MB)
+        if len(contents) > MAX_FILE_SIZE_BYTES:
+            return templates.TemplateResponse(
+                request=request,
+                name="classify.html",
+                context={"error": "File size exceeds the 5 MB limit. Please upload a smaller image."}
+            )
+
+        # 3. Run model prediction
         label = predict_smile(contents)
 
-        # 3. Save uploaded file with a unique filename
+        # 4. Save uploaded file with a unique filename
         filename = f"{uuid.uuid4().hex}.jpg"
         file_path = os.path.join(UPLOAD_DIR, filename)
-        
+
         with open(file_path, "wb") as f:
             f.write(contents)
 
-        # 4. Create browser-accessible static relative path
+        # 5. Create browser-accessible static path
         rel_path = f"/static/uploads/{filename}"
 
-        # 5. Store history entry in DB (each statement on its own line)
+        # 6. Store history record in DB
         db_entry = History(
             image_path=rel_path,
             resultant_class=label
@@ -50,7 +59,7 @@ async def classify_image(
         db.add(db_entry)
         db.commit()
 
-        # 6. Render template with result
+        # 7. Render result
         return templates.TemplateResponse(
             request=request,
             name="result.html",
@@ -63,7 +72,5 @@ async def classify_image(
         return templates.TemplateResponse(
             request=request,
             name="classify.html",
-            context={
-                "error": f"Error: {str(e)}"
-            }
+            context={"error": f"Error: {str(e)}"}
         )

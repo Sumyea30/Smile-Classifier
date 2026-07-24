@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+app.db
+static/uploads/*.jpg
+smile-classifier.tar
+*.tar
+

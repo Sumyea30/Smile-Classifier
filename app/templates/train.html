@@ -1,19 +1,45 @@
 {% extends "base.html" %}
+
 {% block content %}
-<h2>Train Model</h2>
-<hr>
-{% if message %}
-<div class="alert alert-success">{{ message }}</div>
-{% endif %}
-<form action="/train" method="post" enctype="multipart/form-data">
-    <div class="mb-3">
-        <label class="form-label">Upload <strong>Smiling</strong> Images:</label>
-        <input class="form-control" type="file" name="smiling_files" multiple required>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="pink-card p-4">
+            <h2 class="mb-3 text-center" style="color: #880e4f;">Train Model</h2>
+            <hr class="mb-4" style="color: #f48fb1;">
+
+            <!-- PINK MESSAGE BOX -->
+            {% if message %}
+            <div class="pink-message-box mb-4">
+                ✨ {{ message }}
+            </div>
+            {% endif %}
+
+            <form action="/train" method="post" enctype="multipart/form-data">
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold" style="color: #880e4f;">Upload <strong>Smiling</strong> Images:</label>
+                    <input class="form-control form-control-lg" 
+                           type="file" 
+                           name="smiling_files" 
+                           accept="image/png, image/jpeg, image/jpg, image/webp" 
+                           multiple 
+                           required>
+                </div>
+
+                <div class="mb-4 text-start">
+                    <label class="form-label fw-bold" style="color: #880e4f;">Upload <strong>Not Smiling</strong> Images:</label>
+                    <input class="form-control form-control-lg" 
+                           type="file" 
+                           name="not_smiling_files" 
+                           accept="image/png, image/jpeg, image/jpg, image/webp" 
+                           multiple 
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-pink w-100 py-3 fs-5 fw-bold">
+                    Delete Previous & Train New Model ✨
+                </button>
+            </form>
+        </div>
     </div>
-    <div class="mb-3">
-        <label class="form-label">Upload <strong>Not Smiling</strong> Images:</label>
-        <input class="form-control" type="file" name="not_smiling_files" multiple required>
-    </div>
-    <button type="submit" class="btn btn-pink" background="#ff69b4">Delete Previous & Train New Model</button>
-</form>
+</div>
 {% endblock %}
